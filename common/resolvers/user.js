@@ -1,4 +1,5 @@
 import { find } from 'lodash'
+import crypto from 'crypto'
 import { 
   User,
   UserInput,
@@ -142,7 +143,7 @@ export default {
      */
     addUser: (root, args, context) => {
       const user = args.input
-      user.id = Math.random().toString(36).substr(2, 9);
+      user.id = crypto.randomBytes(6).toString('hex');
       myFavoriteArtists.push(user)
       const statusMessage = new StatusMessage(200, 'SUCCESS', 'Successfully entered the new User')
       return statusMessage
